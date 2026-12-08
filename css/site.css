@@ -1090,32 +1090,21 @@ main {
   background: linear-gradient(120deg, rgba(255, 255, 255, 0.3), transparent 35%, transparent 70%, rgba(255, 240, 246, 0.2));
   pointer-events: none;
 }
-.polaroid__caption {
+.polaroid__heart {
   display: grid;
-  gap: 1px;
-  padding-inline: 4px;
+  place-items: center;
+  padding: 2px 0 1px;
+  color: var(--deep-rose);
 }
-.polaroid__caption strong {
-  font-size: 0.94rem;
-  font-weight: 600;
-  color: var(--ink);
-  line-height: 1.45;
+.polaroid__heart svg {
+  width: 22px;
+  height: 22px;
+  filter: drop-shadow(0 2px 5px rgba(184, 92, 122, 0.25));
+  transition: transform 0.35s var(--ease);
 }
-.polaroid__caption small {
-  font-family: var(--latin);
-  font-size: 0.66rem;
-  letter-spacing: 0.16em;
-  color: var(--rose-gold);
-  direction: ltr;
-  text-align: start;
-}
-.polaroid__caption em {
-  margin-top: 3px;
-  font-family: var(--serif);
-  font-style: italic;
-  font-size: 0.88rem;
-  line-height: 1.6;
-  color: var(--ink-soft);
+.polaroid:hover .polaroid__heart svg,
+.polaroid:focus-visible .polaroid__heart svg {
+  transform: scale(1.18);
 }
 .polaroid__open {
   position: absolute;
@@ -2534,11 +2523,9 @@ main {
   .polaroid:nth-child(n) {
     --offset: 0px;
   }
-  .polaroid__caption strong {
-    font-size: 0.86rem;
-  }
-  .polaroid__caption em {
-    font-size: 0.7rem;
+  .polaroid__heart svg {
+    width: 20px;
+    height: 20px;
   }
 }
 

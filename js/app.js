@@ -879,16 +879,14 @@
     host.innerHTML = items
       .map(
         (m, i) => `
-      <button class="polaroid" type="button" data-memory="${i}" aria-label="${esc(cfg.ui.openMemory)}: ${esc(m.title)} ${esc(ui.fmtDate(m.date))} ${esc(m.caption)}">
+      <button class="polaroid" type="button" data-memory="${i}" aria-label="${esc(cfg.ui.openMemory)}: ${esc(m.title)}">
         <span class="polaroid__clip" aria-hidden="true"></span>
         <span class="polaroid__frame">
           <span class="polaroid__photo">
             <img src="${esc(m.image)}" alt="${esc(m.alt || m.title)}" loading="lazy" decoding="async" />
           </span>
-          <span class="polaroid__caption">
-            <strong>${esc(m.title)}</strong>
-            <small>${esc(ui.fmtDate(m.date))}</small>
-            <em>${esc(m.caption)}</em>
+          <span class="polaroid__heart" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><path d="M12 21s-6.7-4.3-9.3-8.2C.4 9.5 2 5.5 5.6 5.5c2 0 3.4 1.1 4.4 2.5 1-1.4 2.4-2.5 4.4-2.5 3.6 0 5.2 4 2.9 7.3C18.7 16.7 12 21 12 21z" fill="currentColor"/></svg>
           </span>
         </span>
         <span class="polaroid__open" aria-hidden="true">
@@ -922,7 +920,7 @@
       lastFocusedMemory = btn;
       img.src = m.image;
       img.alt = m.alt || m.title;
-      dateEl.textContent = ui.fmtDate(m.date);
+      if (dateEl) dateEl.textContent = ui.fmtDate(m.date);
       titleEl.textContent = m.title;
       captionEl.textContent = m.caption;
       storyEl.textContent = m.story;
