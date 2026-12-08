@@ -1338,20 +1338,11 @@ main {
   padding: 20px 24px;
   cursor: pointer;
 }
-.station__date {
-  display: inline-block;
-  font-family: var(--latin);
-  font-size: 0.66rem;
-  letter-spacing: 0.18em;
-  color: var(--rose-gold);
-  direction: ltr;
-}
 .station__summary h3 {
   font-family: var(--serif);
   font-size: clamp(1.1rem, 2.2vw, 1.34rem);
   font-weight: 700;
   color: var(--ink);
-  margin-top: 3px;
 }
 .station__summary p {
   font-size: 0.83rem;

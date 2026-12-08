@@ -968,7 +968,6 @@
           </button>
           <div class="station__card">
             <button class="station__summary" type="button" aria-expanded="false" aria-controls="${controlId}">
-              <span class="station__date">${esc(ui.fmtDate(s.date))}</span>
               <h3>${esc(s.title)}</h3>
               <p>${esc(s.summary)}</p>
               <span class="station__plus" aria-hidden="true">+</span>
