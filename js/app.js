@@ -649,6 +649,8 @@
   }
 
   let MusicEngineStart = false;
+  // هل الأغنية كانت شغّالة قبل ما الفيديو يشتغل؟ لو آه، نرجّعها تكمّل بعده.
+  let resumeAfterVideo = false;
 
   function startProgressLoop() {
     if (progressRaf) return;
@@ -679,7 +681,10 @@
 
   async function toggleMusic() {
     const starting = !window.MusicEngine.isPlaying;
-    if (starting) pauseVideos();
+    if (starting) {
+      resumeAfterVideo = false;
+      pauseVideos();
+    }
     try {
       await window.MusicEngine.toggle();
     } catch (err) {
@@ -695,6 +700,7 @@
 
   function markMusicStarted() {
     MusicEngineStart = true;
+    resumeAfterVideo = false;
     pauseVideos();
     updateMusicUI();
     startProgressLoop();
@@ -732,7 +738,7 @@
 
     function unlockMusicFromGesture(event) {
       if (gestureUnlocked || MusicEngineStart || gestureAttempt) return;
-      if (event && event.target && event.target.closest && event.target.closest("#soundToggle, #cassettePlay")) return;
+      if (event && event.target && event.target.closest && event.target.closest("#soundToggle, #cassettePlay, video")) return;
 
       try {
         gestureAttempt = Promise.resolve(window.MusicEngine.play())
@@ -793,6 +799,33 @@
     });
   }
 
+  // لما الفيديو يقف أو يخلص: رجّعي الأغنية تكمّل من نفس المكان (لو كانت شغّالة قبله)
+  // بس لازم نتأكد إن مفيش فيديو تاني شغّال، عشان الأصوات متدخلش في بعض.
+  function resumeMusicAfterVideo() {
+    if (!resumeAfterVideo) return;
+    const grid = $("#videoGrid");
+    const anyPlaying = grid
+      ? $$("video", grid).some((video) => !video.paused && !video.ended)
+      : false;
+    if (anyPlaying) return;
+
+    resumeAfterVideo = false;
+    if (!window.MusicEngine) return;
+
+    Promise.resolve(window.MusicEngine.play())
+      .then((ok) => {
+        if (!ok) return;
+        MusicEngineStart = true;
+        updateMusicUI();
+        startProgressLoop();
+        const totalEl = $("#trackTotal");
+        if (totalEl) {
+          totalEl.textContent = fmtTime(window.MusicEngine.duration() || window.MusicEngine.loopLength);
+        }
+      })
+      .catch(() => {});
+  }
+
   function renderVideos() {
     const grid = $("#videoGrid");
     if (!grid) return;
@@ -819,15 +852,20 @@
     const grid = $("#videoGrid");
     if (!grid) return;
     $$("video", grid).forEach((video) => {
-      // لو الفيديو اشتغل: نوقف أي فيديو تاني + نوقف الأغنية
+      // لو الفيديو اشتغل: نوقف أي فيديو تاني + نوقف الأغنية (بس نفتكر إنها كانت شغّالة)
       video.addEventListener("play", () => {
         pauseVideos(video);
         if (window.MusicEngine && window.MusicEngine.isPlaying) {
+          resumeAfterVideo = true;
           window.MusicEngine.pause();
           MusicEngineStart = true;
           updateMusicUI();
         }
       });
+
+      // وقف أو خلص: الأغنية ترجع تكمّل من نفس الثانية اللي وقفت عندها
+      video.addEventListener("pause", resumeMusicAfterVideo);
+      video.addEventListener("ended", resumeMusicAfterVideo);
     });
   }
 

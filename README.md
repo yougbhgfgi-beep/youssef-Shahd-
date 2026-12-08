@@ -22,7 +22,7 @@ python -m http.server 5173
 
 وبعدها افتح: <http://127.0.0.1:5173/>
 
-> كلمة السر: **4 / 12 / 2025** (اليوم / الشهر / السنة) — تقدر تغيّرها من ملف الإعدادات.
+> كلمة السر: **23 / 8 / 2010** (اليوم / الشهر / السنة) — تقدر تغيّرها من ملف الإعدادات.
 
 ---
 
@@ -50,7 +50,7 @@ python -m http.server 5173
 
 - **الأسماء:** `couple.first` و `couple.second` (وكذلك النسخة اللاتينية).
 - **تاريخ بداية الحكاية:** `couple.relationshipStart` بصيغة `YYYY-MM-DDTHH:MM:SS`، وتاريخ التعارف في `couple.metDate`.
-- **كلمة السر:** `password.day` و `password.month` و `password.year` (الافتراضي `4 / 12 / 2025`)، ومعاها نصوص التلميح والرسائل.
+- **كلمة السر:** `password.day` و `password.month` و `password.year` (الافتراضي `23 / 8 / 2010`)، ومعاها نصوص التلميح والرسائل.
 - **الرسالة:** `letter.paragraphs` و `letter.signatureName`.
 - **الذكريات:** `memories.items` — لكل ذكرى صورة وعنوان وتاريخ ونص.
 - **خريطة الحكاية:** `journey.stations`.
