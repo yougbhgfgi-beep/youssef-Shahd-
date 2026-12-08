@@ -608,14 +608,14 @@ body.finale-mode .bg__bloom--c {
 .modal__card {
   position: relative;
   z-index: 1;
-  width: min(920px, 100%);
+  width: min(720px, 100%);
   max-height: min(86svh, 780px);
   background: linear-gradient(155deg, #fffdfe, #fdf0f5);
   border-radius: clamp(22px, 3vw, 34px);
   border: 1px solid rgba(255, 255, 255, 0.9);
   box-shadow: 0 60px 120px -40px rgba(58, 18, 30, 0.55);
   display: grid;
-  grid-template-columns: 1.05fr 0.95fr;
+  grid-template-columns: 1fr;
   overflow: hidden;
   transform: translateY(30px) scale(0.96);
   opacity: 0;

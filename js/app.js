@@ -904,10 +904,6 @@
     const modal = $("#memoryModal");
     const closeBtn = $("#memoryClose");
     const img = $("#memoryImg");
-    const dateEl = $("#memoryDate");
-    const titleEl = $("#memoryTitle");
-    const captionEl = $("#memoryCaption");
-    const storyEl = $("#memoryStory");
 
     if (!host || !modal) return;
 
@@ -920,10 +916,7 @@
       lastFocusedMemory = btn;
       img.src = m.image;
       img.alt = m.alt || m.title;
-      if (dateEl) dateEl.textContent = ui.fmtDate(m.date);
-      titleEl.textContent = m.title;
-      captionEl.textContent = m.caption;
-      storyEl.textContent = m.story;
+      modal.setAttribute("aria-label", "ذكرى: " + m.title);
       modal.classList.add("is-open");
       modal.setAttribute("aria-hidden", "false");
       document.body.classList.add("is-locked");
